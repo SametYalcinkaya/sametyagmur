@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yağmur'a Özel 🌼</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Nunito:wght@300;400;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- Uçuşan papatyalar -->
+  <div id="floating-daisies" aria-hidden="true"></div>
+
+  <!-- Parola Ekranı -->
+  <section id="password-screen">
+    <div class="pw-card">
+      <span class="pw-daisy">🌼</span>
+      <h1>Sana Özel Bir Şey</h1>
+      <p class="pw-desc">Bu sayfa sadece senin için hazırlandı, Ömrümmm.</p>
+      <div class="pw-group">
+        <input type="password" id="pw-input" placeholder="Şifreyi gir..." autocomplete="off" maxlength="10">
+        <button id="pw-btn">♡</button>
+      </div>
+      <span class="pw-hint">İpucu: Birlikte olduğumuz gün ✨</span>
+      <span id="pw-error"></span>
+    </div>
+  </section>
+
+  <!-- Ana Uygulama -->
+  <div id="app" class="hidden">
+
+    <!-- Navbar -->
+    <nav id="navbar">
+      <div class="nav-brand">S <span>🌼</span> Y</div>
+      <button class="nav-toggle" id="nav-toggle">☰</button>
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="#hero">Ana Sayfa</a></li>
+        <li><a href="#memories">Anılarımız</a></li>
+        <li><a href="#starmap">Yıldız Haritası</a></li>
+        <li><a href="#music">Müziğimiz</a></li>
+        <li><a href="#games">Tatlış Oyunlar</a></li>
+        <li><a href="#letter">Mektubun</a></li>
+      </ul>
+    </nav>
+
+    <!-- Hero -->
+    <section id="hero">
+      <div class="hero-inner">
+        <p class="hero-eyebrow">30 Mayıs 2025'ten bu yana</p>
+        <h1 class="hero-heading">Merhaba <em>Papatyamm</em> 🌼</h1>
+        <div class="counter">
+          <div class="counter-box">
+            <span id="c-days">000</span>
+            <label>Gün</label>
+          </div>
+          <div class="counter-sep">:</div>
+          <div class="counter-box">
+            <span id="c-hours">00</span>
+            <label>Saat</label>
+          </div>
+          <div class="counter-sep">:</div>
+          <div class="counter-box">
+            <span id="c-min">00</span>
+            <label>Dakika</label>
+          </div>
+          <div class="counter-sep">:</div>
+          <div class="counter-box">
+            <span id="c-sec">00</span>
+            <label>Saniye</label>
+          </div>
+        </div>
+        <p class="hero-sub">seninle geçirdim. Her biri hayatımın en güzel anlarından.</p>
+        <a href="#memories" class="hero-btn">Anılarımızı Gör ↓</a>
+      </div>
+    </section>
+
+    <!-- Anılar -->
+    <section id="memories">
+      <div class="section-title">
+        <h2>Anılarımız</h2>
+        <p>Birlikte yaşadığımız her anın bir izi var burada 🌸</p>
+      </div>
+      <div class="photos-grid" id="photos-grid"></div>
+    </section>
+
+    <!-- Yıldız Haritası -->
+    <section id="starmap">
+      <div class="starmap-overlay"></div>
+      <div class="starmap-content">
+        <div class="starmap-top">
+          <p class="starmap-eyebrow">✦ 30 Mayıs 2025 ✦</p>
+          <h2>O Gece Gökyüzü</h2>
+        </div>
+        <div class="starmap-bottom">
+          <blockquote>
+            "O gece aynı gökyüzüne bakıyor olsaydık,<br>
+            yıldızlar da bize bakıyordu."
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- Müzik -->
+    <section id="music">
+      <div class="section-title">
+        <h2>Müziğimiz</h2>
+        <p>Bu şarkı her çalındığında gözlerim seni arıyor 🎵</p>
+      </div>
+      <div class="music-card">
+        <div class="vinyl-wrap">
+          <div class="vinyl" id="vinyl">🎵</div>
+        </div>
+        <div class="player-info">
+          <p class="song-name" id="song-name">Sardım Seni</p>
+          <p class="song-artist" id="song-artist">Sıla Şahin x Samet Kardeşler</p>
+          <div class="player-bar">
+            <span id="t-current">0:00</span>
+            <div class="progress" id="progress-bar">
+              <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            <span id="t-total">0:00</span>
+          </div>
+          <div class="player-controls">
+            <button id="play-btn" class="btn-play">▶</button>
+          </div>
+        </div>
+        <audio id="audio" src="music/sarki.mp3" preload="auto"></audio>
+      </div>
+    </section>
+
+    <!-- Tatlış Oyunlar -->
+    <section id="games">
+      <div class="section-title">
+        <h2>Tatlış Oyunlar</h2>
+        <p>Seninle her şey eğlenceli 🎮</p>
+      </div>
+
+      <div class="game-tabs">
+        <button class="gtab active" data-g="daisy">🌼 Papatya Falı</button>
+        <button class="gtab" data-g="love">💕 Neden Seni Seviyorum?</button>
+        <button class="gtab" data-g="hearts">💌 Kalp Avı</button>
+        <button class="gtab" data-g="car">🚗 Sevgilini Kaçır</button>
+        <button class="gtab" data-g="memory">🃏 Hafıza</button>
+        <button class="gtab" data-g="scratch">🪙 Kazı Kazan</button>
+        <button class="gtab" data-g="puzzle">🧩 Bulmaca</button>
+      </div>
+
+      <!-- Papatya Falı -->
+      <div class="gpanel" id="g-daisy">
+        <p class="game-hint">Yapraklara sırayla tıkla 🌼</p>
+        <div class="daisy-wrap">
+          <div class="daisy-petals" id="daisy-petals"></div>
+          <div class="daisy-center-dot">🌼</div>
+        </div>
+        <p class="daisy-word" id="daisy-word">—</p>
+        <button class="game-btn" id="daisy-reset">↺ Yeniden Oyna</button>
+      </div>
+
+      <!-- Neden Seni Seviyorum -->
+      <div class="gpanel hidden" id="g-love">
+        <div class="love-box" id="love-box">
+          <p id="love-text">Butona tıkla ve öğren 💕</p>
+        </div>
+        <button class="game-btn love-btn" id="love-btn">💕 Neden Seni Seviyorum?</button>
+      </div>
+
+      <!-- Kalp Avı -->
+      <div class="gpanel hidden" id="g-hearts">
+        <div class="game-header">
+          <span>Yakalanan: <strong id="h-score">0</strong> 💌</span>
+          <button class="game-btn sm" id="h-start">▶ Başla</button>
+        </div>
+        <div class="hearts-arena" id="h-arena"></div>
+        <div class="game-msg" id="h-msg"></div>
+      </div>
+
+      <!-- Sevgilini Kaçır -->
+      <div class="gpanel hidden" id="g-car">
+        <div class="game-header">
+          <span>Süre: <strong id="car-time">30</strong>s</span>
+          <button class="game-btn sm" id="car-start">▶ Başla</button>
+        </div>
+        <div class="car-canvas-wrap">
+          <canvas id="car-canvas"></canvas>
+          <div class="car-win-overlay hidden" id="car-win-overlay">
+            <div class="car-win-heart" id="car-win-heart">❤️</div>
+            <div class="car-win-text hidden" id="car-win-text">Tebrikler, sevgilini kaçırdın!<br>Artık onu nam nam yiyebilirsin 😄</div>
+          </div>
+        </div>
+        <div class="car-btns">
+          <button class="car-arrow" id="car-left">◀</button>
+          <button class="car-arrow" id="car-right">▶</button>
+        </div>
+        <div class="game-msg" id="car-msg"></div>
+      </div>
+      <!-- Hafıza Oyunu -->
+      <div class="gpanel hidden" id="g-memory">
+        <div class="game-header" style="max-width:380px">
+          <span>Hamle: <strong id="mem-moves">0</strong></span>
+          <button class="game-btn sm" id="mem-reset">↺ Yeniden</button>
+        </div>
+        <div class="memory-grid" id="memory-grid"></div>
+        <div class="game-msg" id="mem-msg"></div>
+      </div>
+
+      <!-- Kazı Kazan -->
+      <div class="gpanel hidden" id="g-scratch">
+        <p class="game-hint">Parmağını sürükle, sürprizi kazan 🪙</p>
+        <div class="scratch-wrap">
+          <div class="scratch-msg" id="scratch-msg"></div>
+          <canvas id="scratch-canvas" width="320" height="210"></canvas>
+        </div>
+        <button class="game-btn" id="scratch-new">🃏 Yeni Kart</button>
+      </div>
+
+      <!-- Bulmaca -->
+      <div class="gpanel hidden" id="g-puzzle">
+        <p class="game-hint">Parçalara tıkla, fotoğrafı tamamla 🧩</p>
+        <div class="puzzle-grid" id="puzzle-grid"></div>
+        <button class="game-btn" id="puzzle-reset">↺ Karıştır</button>
+        <div class="game-msg" id="puzzle-msg"></div>
+      </div>
+    </section>
+
+    <!-- Mektup -->
+    <section id="letter">
+      <div class="section-title">
+        <h2>Mektubun</h2>
+        <p>Sana söylemek istediğim her şeyi yazdım 💌</p>
+      </div>
+      <div class="letter-wrapper">
+        <div class="envelope-wrap" id="envelope-wrap">
+          <div class="envelope" id="envelope">
+            <div class="flap" id="flap"></div>
+            <div class="env-body">
+              <span class="env-icon">💌</span>
+              <p class="env-hint">Tıkla ve aç</p>
+            </div>
+          </div>
+        </div>
+        <div class="letter-paper" id="letter-paper">
+          <div class="letter-deco">🌼 🌸 🌼</div>
+          <h3>Sevgilim, Papatyamm, Aşkım, Ömrüm, Hayatım, Mucizem</h3>
+          <p>Bugün dönüp geçen bir yıla baktığımda aklıma gelen ilk şey, seni tanıdığım günün hayatımın en güzel günü
+            olduğu. Sen hayatıma girdikten sonra hiçbir şey eskisi gibi olmadı. Kalbime dokundun, ruhuma dokundun ve
+            bana sevginin en saf hâlini hissettirdin.</p>
+          <p>Bir yıl… Belki sadece bir sayı gibi görünüyor ama içinde o kadar çok anı, o kadar çok duygu var ki.
+            Birlikte güldüğümüz anlar, saatlerce yaptığımız sohbetler, bazen küçücük şeylere kırılıp sonra birbirimize
+            daha sıkı sarıldığımız zamanlar… Hepsi kalbimin en güzel köşesinde duruyor. Çünkü ben seninle sevgilim,
+            sadece bir ilişki yaşamadım; seninle huzuru, güveni ve tamamlanmışlığı öğrendim.</p>
+          <p>Seninle olduktan sonra dünya bile değişti. Renkler daha canlı, gökyüzü daha berrak, çiçekler daha güzel
+            görünüyor. Artık her güzel manzarada biraz seni görüyorum. Gökyüzüne baktığımda huzuru, güneşi gördüğümde
+            sıcaklığını hissediyorum. Çünkü sen benim gökyüzüm, güneşim, en büyük huzurumsun.</p>
+          <p>Bazen seni ne kadar sevdiğimi anlatmaya çalışıyorum ama kelimeler yetmiyor. Çünkü sana olan sevgim
+            anlatılacak değil, yaşanacak bir duygu. Sesini duymak bile içimi huzurla dolduruyor. Kötü olduğum anlarda
+            bana güç veren, mutlu olduğum anlarda mutluluğumu katlayan hep sen oldun. Küçücük bir mesajın bile günümü
+            güzelleştirmeye yetti. Senin varlığın bana her zaman iyi geldi, sevgilim.</p>
+          <p>Bir yıl geçti ama ben hâlâ seni ilk günkü heyecanla seviyorum. Hatta her geçen gün sana biraz daha
+            bağlanıyor, biraz daha hayran kalıyorum. Sen benim ilk göz ağrım, ilk aşkım ve gönlümdeki son aşkımsın. Sen
+            sadece sevgilim değil; en yakın arkadaşım, sırdaşım, can yoldaşım ve en güzel alışkanlığımsın.</p>
+          <p>Bugün sana bir söz vermek istiyorum: Seni mutlu etmek için elimden gelen her şeyi yapacağım. İyi günlerinde
+            yanında olacağım, zor günlerinde elini bırakmayacağım. Çünkü ben geleceğimi seninle hayal ediyorum. Seninle
+            kurulacak bir yuva, birlikte yaşlanacağımız yıllar, paylaşacağımız nice güzel anılar düşünüyorum.</p>
+          <p>İyi ki yollarımız kesişmiş. İyi ki kalbim seni seçmiş. İyi ki hayatıma girmişsin. Sen benim en güzel duam,
+            en kıymetli hediyem, en büyük şansımsın. Rabbim seni gönlümden ve yanımdan hiç eksik etmesin. Bizi kazadan,
+            beladan, nazardan korusun. Kuracağımız yuvayı hayırlısıyla nasip etsin. Birbirimizin yokluğunu yaşatmasın.
+            Bu dünyada olduğu gibi ahirette de birlikte olmayı nasip etsin.</p>
+          <p>Birinci yılımız kutlu olsun sevgilim, papatyamm. Bu bir yıl benim için hayatımın en güzel yılıydı. Ama ben
+            bunun sadece bir başlangıç olmasını istiyorum. Daha paylaşacağımız çok anı, kuracağımız çok hayal,
+            tutacağımız çok el var.</p>
+          <p>Seni dün sevdiğimden daha çok seviyorum bugün. Ve biliyorum ki yarın daha da çok seveceğim.</p>
+          <p><em>İyi ki varsın, mucizem.</em></p>
+          <div class="letter-sign">
+            <p>Seni çok seviyorum 🤍</p>
+            <p class="sign-name">Samet 🌼</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>Seninle her şey güzel 🌼 &nbsp; S & Y &nbsp; • &nbsp; 30.05.2025</p>
+    </footer>
+  </div>
+
+  <!-- Lightbox -->
+  <div id="lightbox">
+    <div class="lb-inner">
+      <button id="lb-close">✕</button>
+      <img id="lb-img" src="" alt="Anı">
+      <p id="lb-text"></p>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+
+</html>
